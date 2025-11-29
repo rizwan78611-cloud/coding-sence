@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facebook Ads - Promote Your Business</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #f0f2f5;
+            color: #1c1e21;
+            line-height: 1.4;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1877f2 0%, #0d5bbf 100%);
+            padding: 20px 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1877f2;
+            font-weight: bold;
+            font-size: 28px;
+        }
+
+        .nav-btn {
+            background: white;
+            color: #1877f2;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1877f2 0%, #4267b2 50%, #0d5bbf 100%);
+            padding: 80px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero p {
+            font-size: 20px;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            opacity: 0.95;
+        }
+
+        .cta-btn {
+            background: white;
+            color: #1877f2;
+            border: none;
+            padding: 16px 40px;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Features Section */
+        .features {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .features h2 {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 50px;
+            color: #1c1e21;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #1877f2 0%, #4267b2 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        .feature-card h3 {
+            font-size: 22px;
+            margin-bottom: 12px;
+            color: #1c1e21;
+        }
+
+        .feature-card p {
+            color: #65676b;
+            font-size: 16px;
+        }
+
+        /* Ad Preview Section */
+        .ad-preview {
+            background: #e4e6eb;
+            padding: 60px 20px;
+        }
+
+        .ad-preview h2 {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 40px;
+            color: #1c1e21;
+        }
+
+        .ad-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .ad-header {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            gap: 10px;
+        }
+
+        .ad-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #1877f2, #4267b2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .ad-info h4 {
+            font-size: 14px;
+            color: #1c1e21;
+        }
+
+        .ad-info span {
+            font-size: 12px;
+            color: #65676b;
+        }
+
+        .ad-content {
+            padding: 0 16px 12px;
+        }
+
+        .ad-content p {
+            font-size: 15px;
+            color: #1c1e21;
+            margin-bottom: 12px;
+        }
+
+        .ad-image {
+            width: 100%;
+            height: 260px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .ad-link-preview {
+            background: #f0f2f5;
+            padding: 12px 16px;
+        }
+
+        .ad-link-preview span {
+            font-size: 12px;
+            color: #65676b;
+            text-transform: uppercase;
+        }
+
+        .ad-link-preview h5 {
+            font-size: 16px;
+            color: #1c1e21;
+            margin: 4px 0;
+        }
+
+        .ad-link-preview p {
+            font-size: 14px;
+            color: #65676b;
+        }
+
+        .ad-actions {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 16px;
+            border-top: 1px solid #e4e6eb;
+        }
+
+        .ad-action-btn {
+            background: #1877f2;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .ad-action-btn:hover {
+            background: #0d5bbf;
+        }
+
+        /* Stats Section */
+        .stats {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .stats h2 {
+            font-size: 36px;
+            margin-bottom: 50px;
+            color: #1c1e21;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+
+        .stat-item {
+            padding: 30px;
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: bold;
+            color: #1877f2;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 18px;
+            color: #65676b;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            background: linear-gradient(135deg, #f0f2f5 0%, #e4e6eb 100%);
+            padding: 60px 20px;
+        }
+
+        .pricing h2 {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 50px;
+            color: #1c1e21;
+        }
+
+        .pricing-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .pricing-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card.featured {
+            border: 2px solid #1877f2;
+        }
+
+        .pricing-card.featured::before {
+            content: 'Most Popular';
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: #1877f2;
+            color: white;
+            padding: 5px 40px;
+            font-size: 12px;
+            font-weight: 600;
+            transform: rotate(45deg);
+        }
+
+        .pricing-card h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #1c1e21;
+        }
+
+        .pricing-card .price {
+            font-size: 48px;
+            font-weight: bold;
+            color: #1877f2;
+            margin: 20px 0;
+        }
+
+        .pricing-card .price span {
+            font-size: 16px;
+            color: #65676b;
+        }
+
+        .pricing-card ul {
+            list-style: none;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .pricing-card li {
+            padding: 10px 0;
+            color: #65676b;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pricing-card li::before {
+            content: '✓';
+            color: #42b72a;
+            font-weight: bold;
+        }
+
+        .pricing-btn {
+            width: 100%;
+            background: #1877f2;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .pricing-btn:hover {
+            background: #0d5bbf;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1c1e21;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #b0b3b8;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer p {
+            color: #65676b;
+            font-size: 14px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .features h2,
+            .ad-preview h2,
+            .stats h2,
+            .pricing h2 {
+                font-size: 28px;
+            }
+
+            .stat-number {
+                font-size: 36px;
+            }
+
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <div class="logo-icon">f</div>
+                <span>Facebook Ads</span>
+            </div>
+            <button class="nav-btn" aria-label="Get started with Facebook Ads">Get Started</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Grow Your Business with Facebook Ads</h1>
+        <p>Reach billions of people, connect with your target audience, and drive real results for your business.</p>
+        <button class="cta-btn" aria-label="Create your first Facebook advertisement">Create Your First Ad</button>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <h2>Why Advertise on Facebook?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Precise Targeting</h3>
+                <p>Reach people based on location, demographics, interests, behaviors, and connections.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Measurable Results</h3>
+                <p>Track performance with detailed analytics and optimize your campaigns in real-time.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>Flexible Budget</h3>
+                <p>Start with any budget. Set daily or lifetime limits and adjust anytime.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🚀</div>
+                <h3>Quick Setup</h3>
+                <p>Create and launch your first ad in minutes with our easy-to-use tools.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3>Multi-Platform</h3>
+                <p>Show your ads on Facebook, Instagram, Messenger, and Audience Network.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎨</div>
+                <h3>Creative Formats</h3>
+                <p>Choose from images, videos, carousels, stories, and more to tell your story.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ad Preview Section -->
+    <section class="ad-preview">
+        <h2>Sample Ad Preview</h2>
+        <div class="ad-container">
+            <div class="ad-header">
+                <div class="ad-avatar">B</div>
+                <div class="ad-info">
+                    <h4>Your Business Name</h4>
+                    <span>Sponsored · 🌐</span>
+                </div>
+            </div>
+            <div class="ad-content">
+                <p>Discover amazing products and services that will transform your life. Limited time offer - Get 50% off today! 🎉</p>
+            </div>
+            <div class="ad-image">
+                📸 Your Ad Image Here
+            </div>
+            <div class="ad-link-preview">
+                <span>yourbusiness.com</span>
+                <h5>Special Offer - Limited Time Only</h5>
+                <p>Shop now and save big on our best-selling products.</p>
+            </div>
+            <div class="ad-actions">
+                <button class="ad-action-btn" aria-label="Shop now - visit advertiser website">Shop Now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <h2>Platform Statistics</h2>
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number">2.9B+</div>
+                <div class="stat-label">Monthly Active Users</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">10M+</div>
+                <div class="stat-label">Active Advertisers</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">98%</div>
+                <div class="stat-label">Mobile Revenue</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">4X</div>
+                <div class="stat-label">Average ROI</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing">
+        <h2>Advertising Plans</h2>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <h3>Starter</h3>
+                <div class="price">$5<span>/day</span></div>
+                <ul>
+                    <li>Basic audience targeting</li>
+                    <li>Single image ads</li>
+                    <li>Performance reports</li>
+                    <li>Email support</li>
+                </ul>
+                <button class="pricing-btn" aria-label="Get started with Starter plan at $5 per day">Get Started</button>
+            </div>
+            <div class="pricing-card featured">
+                <h3>Business</h3>
+                <div class="price">$20<span>/day</span></div>
+                <ul>
+                    <li>Advanced targeting options</li>
+                    <li>All ad formats</li>
+                    <li>Real-time analytics</li>
+                    <li>Priority support</li>
+                    <li>A/B testing</li>
+                </ul>
+                <button class="pricing-btn" aria-label="Get started with Business plan at $20 per day">Get Started</button>
+            </div>
+            <div class="pricing-card">
+                <h3>Enterprise</h3>
+                <div class="price">Custom</div>
+                <ul>
+                    <li>Custom audience solutions</li>
+                    <li>Dedicated account manager</li>
+                    <li>API access</li>
+                    <li>24/7 support</li>
+                    <li>Custom integrations</li>
+                </ul>
+                <button class="pricing-btn" aria-label="Contact sales for Enterprise plan pricing">Contact Sales</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <nav class="footer-links" aria-label="Footer navigation">
+                <a href="#about" aria-label="About Facebook Ads">About</a>
+                <a href="#help" aria-label="Help Center">Help Center</a>
+                <a href="#privacy" aria-label="Privacy Policy">Privacy Policy</a>
+                <a href="#terms" aria-label="Terms of Service">Terms of Service</a>
+                <a href="#resources" aria-label="Advertiser Resources">Advertiser Resources</a>
+                <a href="#contact" aria-label="Contact Us">Contact Us</a>
+            </nav>
+            <p>&copy; 2024 Facebook Ads Demo Page. This is a demonstration template.</p>
+        </div>
+    </footer>
+</body>
+</html>
